@@ -1,0 +1,19 @@
+VCD info: dumpfile tb_spi.vcd opened for output.
+[1790000] OK    mode 0: master->slave a5, slave->master 5a
+[3430000] OK    mode 0: master->slave 3c, slave->master c3
+[5070000] OK    mode 0: master->slave 81, slave->master 7e
+[6710000] OK    mode 0: master->slave 12, slave->master ed
+[8430000] OK    mode 1: master->slave a5, slave->master 5a
+[10070000] OK    mode 1: master->slave 3c, slave->master c3
+[11710000] OK    mode 1: master->slave 81, slave->master 7e
+[13350000] OK    mode 1: master->slave 12, slave->master ed
+[15070000] OK    mode 2: master->slave a5, slave->master 5a
+[16710000] OK    mode 2: master->slave 3c, slave->master c3
+[18350000] OK    mode 2: master->slave 81, slave->master 7e
+[19990000] OK    mode 2: master->slave 12, slave->master ed
+[21710000] OK    mode 3: master->slave a5, slave->master 5a
+[23350000] OK    mode 3: master->slave 3c, slave->master c3
+[24990000] OK    mode 3: master->slave 81, slave->master 7e
+[26630000] OK    mode 3: master->slave 12, slave->master ed
+TEST PASSED: 16 transfers, 0 errors
+../tb/tb_spi.v:108: $finish called at 26750000 (1ps)
