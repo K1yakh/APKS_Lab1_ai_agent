@@ -1,0 +1,18 @@
+digraph S {
+  rankdir=LR; bgcolor="white"; dpi=200;
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#1F3B6E", fontname="DejaVu Sans", fontsize=11, penwidth=1.6];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#333333", penwidth=1.2];
+  SYNC [label="Синхронізатори\nSCK, SS_N, MOSI\n(2–3 тригери)"];
+  EDG [label="Виявлення фронтів SCK\nlead / trail з урахуванням CPOL"];
+  SEL  [label="Вибір фронтів за CPHA:\nsample_edge, shift_edge"];
+  WAIT [label="Очікування кадру\nSS_N=1, MISO=Z"];
+  LOAD [label="Спад SS_N:\ntx_shift ← tx_data,\nbit_cnt ← 0"];
+  RX   [label="sample_edge:\nrx_shift ← {rx_shift, MOSI},\nbit_cnt++"];
+  TX   [label="shift_edge (bit_cnt≠0,N):\ntx_shift ≪ 1 → MISO"];
+  VAL  [label="bit_cnt = N-1 при вибірці:\nrx_data ← слово,\nrx_valid = 1"];
+  {rank=same; SYNC; WAIT;} SYNC -> EDG -> SEL;
+  WAIT -> LOAD [label="SS_N ↓"];
+  LOAD -> RX; RX -> TX [label="наступний\nфронт"]; TX -> RX;
+  RX -> VAL [label="8-й біт"]; VAL -> WAIT [label="SS_N ↑", constraint=false];
+  SEL -> RX [style=dashed]; SEL -> TX [style=dashed];
+}
